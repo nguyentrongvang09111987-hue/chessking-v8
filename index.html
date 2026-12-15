@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+
+  <title>ChessKing V8 - Boss Battle</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">♛ ChessKing</div>
+    <div class="version">V8 BOSS</div>
+  </header>
+
+  <!-- PLAYER -->
+  <section class="player-info">
+    <div>
+      <span class="player-name">👑 Player</span>
+      <span class="player-status" id="playerStatus">Ready</span>
+    </div>
+
+    <div class="token-box">
+      🪙 <span id="myToken">0</span> Token
+    </div>
+  </section>
+
+  <!-- BOSS -->
+  <section class="boss-info">
+    <div class="boss-avatar">👹</div>
+
+    <div>
+      <h3>CHESSKING BOSS</h3>
+      <p>Defeat the Boss to earn Token!</p>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="level-section">
+    <h3>SELECT BOSS LEVEL</h3>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="game-section">
+
+    <div class="game-top">
+      <span id="timerLabel">Lv1 Beginner: 60s / move</span>
+      <span id="timer">60s</span>
+    </div>
+
+    <div id="board" class="chess-board"></div>
+
+    <div class="game-bottom">
+      <span id="moveStatus">Move: 0</span>
+      <span id="turn">Your turn (White)</span>
+    </div>
+
+  </section>
+
+  <!-- PROMOTION -->
+  <section class="promotion-box" id="promotionBox">
+
+    <p>Choose promotion:</p>
+
+    <button type="button" data-piece="q">♕</button>
+    <button type="button" data-piece="r">♖</button>
+    <button type="button" data-piece="b">♗</button>
+    <button type="button" data-piece="n">♘</button>
+
+  </section>
+
+  <!-- CONTROLS -->
+  <section class="controls">
+
+    <button id="startBtn" class="main-btn" type="button">
+      ▶ START GAME
+    </button>
+
+    <div class="control-row">
+
+      <button id="restartBtn" type="button">
+        🔄 Restart
+      </button>
+
+      <button id="soundBtn" type="button">
+        🔊 Sound: On
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- REWARDS -->
+  <section class="reward-section">
+
+    <h3>🏆 REWARDS</h3>
+
+    <div class="reward-box">
+      <div>Current Level</div>
+      <strong id="currentLevel">LV1</strong>
+    </div>
+
+    <div class="reward-box">
+      <div>Next Reward</div>
+      <strong id="nextReward">+5 Token</strong>
+    </div>
+
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="roadmap-section">
+
+    <button id="roadmapBtn" type="button">
+      🗺️ CHESSKING ROADMAP
+    </button>
+
+  </section>
+
+  <!-- ROADMAP MODAL -->
+  <div id="roadmapBox" class="modal hidden">
+
+    <div class="modal-content">
+
+      <button id="closeRoadmapBtn" class="close-btn" type="button">
+        ✕
+      </button>
+
+      <h2>♛ CHESSKING ROADMAP</h2>
+
+      <div class="roadmap-item">
+        <h3>STAGE 1 - BOSS BATTLE</h3>
+        <p>December 2026</p>
+        <p>5 Boss levels, AI battles and Token rewards.</p>
+      </div>
+
+      <div class="roadmap-item">
+        <h3>STAGE 2 - COMMUNITY</h3>
+        <p>January 2027</p>
+        <p>Daily challenges and leaderboard.</p>
+      </div>
+
+      <div class="roadmap-item">
+        <h3>STAGE 3 - KING TOKEN</h3>
+        <p>Planned development</p>
+        <p>Future token plans will be announced.</p>
+      </div>
+
+      <p class="roadmap-note">
+        In-game Token is currently only a game point,
+        not a cryptocurrency.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- WIN EFFECT -->
+  <div id="fireworks" class="fireworks"></div>
+
+</div>
+
+<!-- GAME ENGINE -->
+<script type="module" src="game.js"></script>
+
+</body>
+</html>
