@@ -1,0 +1,14 @@
+
+{
+  "name": "chessking-v8-boss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChessKing V8 Boss AI Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
