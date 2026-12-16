@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1023">
+<title>ChessKing V8 - Boss Mode</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Hide Restart button */
+#restartBtn {
+  display: none !important;
+}
+
+/* Sound button fills the available control row */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.controls #soundBtn {
+  flex: 1;
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="title">
+      <span>👑</span> CHESSKING BOSS
+    </div>
+
+    <div class="subtitle">
+      Defeat the Boss to earn Token!
+    </div>
+
+    <div class="level-title">
+      SELECT BOSS LEVEL
+    </div>
+
+    <div class="level-tabs">
+
+      <div class="level-btn active" data-lv="1">
+        <div>
+          Lv1<br>
+          <small>Beginner</small>
+          <span class="reward">+5 Token</span>
+        </div>
+      </div>
+
+      <div class="level-btn locked" data-lv="2">
+        <div>
+          🔒 Lv2<br>
+          <small>Attacker</small>
+          <span class="reward">+15 Token</span>
+        </div>
+      </div>
+
+      <div class="level-btn locked" data-lv="3">
+        <div>
+          🔒 Lv3<br>
+          <small>Defender</small>
+          <span class="reward">+30 Token</span>
+        </div>
+      </div>
+
+      <div class="level-btn locked" data-lv="4">
+        <div>
+          🔒 Lv4<br>
+          <small>Tactician</small>
+          <span class="reward">+60 Token</span>
+        </div>
+      </div>
+
+      <div class="level-btn locked" data-lv="5">
+        <div>
+          🔒 Lv5<br>
+          <small>Grandmaster</small>
+          <span class="reward">+120 Token</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="game-panel">
+
+    <div class="info-row">
+      <div id="levelInfo">
+        Lv1 Beginner: 60s / move
+      </div>
+
+      <div class="timer">
+        <span class="icon">⏱️</span>
+        <span id="time">60s</span>
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <div id="board" class="board"></div>
+    </div>
+
+    <div class="status-row">
+      <div>
+        Moves: <span id="moveCount">0</span>
+      </div>
+
+      <div id="status">
+        Press START GAME to play
+      </div>
+    </div>
+
+    <div class="promotion-bar" id="promotionBar"
+         style="display:none;">
+
+      <div class="promotion-title">
+        Choose promotion:
+      </div>
+
+      <div class="promotion-options">
+
+        <button data-piece="q">
+          <img src="assets/pieces/w_queen.png" alt="Q">
+        </button>
+
+        <button data-piece="r">
+          <img src="assets/pieces/w_rook.png" alt="R">
+        </button>
+
+        <button data-piece="b">
+          <img src="assets/pieces/w_bishop.png" alt="B">
+        </button>
+
+        <button data-piece="n">
+          <img src="assets/pieces/w_knight.png" alt="N">
+        </button>
+
+      </div>
+    </div>
+
+    <button id="startBtn" class="start-btn">
+      ▶ START GAME
+    </button>
+
+    <div class="controls">
+
+      <!-- Hidden for compatibility with game.js -->
+      <button id="restartBtn" class="btn"
+              style="display:none">
+        🔄 Restart
+      </button>
+
+      <button id="soundBtn" class="btn">
+        🔊 Sound: On
+      </button>
+
+    </div>
+  </div>
+
+  <div class="token-box">
+    🎁 Your Token:
+    <span id="token">0</span>
+  </div>
+
+</div>
+
+<audio id="moveSound"
+src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/sound/standard/move.ogg"></audio>
+
+<audio id="winSound"
+src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/sound/standard/victory.ogg"></audio>
+
+<audio id="loseSound"
+src="https://cdn.jsdelivr.net/gh/lichess-org/lila@master/public/sound/standard/game-over.ogg"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/1.0.0/chess.min.js"></script>
+
+<script src="game.js"></script>
+
+</body>
+</html>
