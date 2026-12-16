@@ -1,0 +1,19 @@
+
+{
+  "name": "chessking-v8",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ChessKing V8 Boss AI with Telegram progress",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
