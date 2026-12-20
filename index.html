@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+
+<title>ChessKing V8 - Premium 3D</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">👑 CHESSKING</div>
+    <div class="version">V8 PREMIUM 3D</div>
+  </header>
+
+  <!-- PLAYER INFO -->
+  <section class="player-info">
+    <div>
+      <span class="player-name">♙ PLAYER</span>
+      <span class="player-status" id="playerStatus">Ready</span>
+    </div>
+
+    <div class="token-box">
+      🪙 <span id="myToken">0</span> Token
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="adminSection" style="display:none; margin:15px 0;">
+
+    <button
+      id="adminDashboardBtn"
+      type="button"
+      style="
+        width:100%;
+        padding:15px;
+        border:1px solid #f5c451;
+        border-radius:12px;
+        background:#252e4c;
+        color:#f5c451;
+        font-size:17px;
+        font-weight:bold;
+      ">
+      👑 ADMIN DASHBOARD
+    </button>
+
+    <div
+      id="adminPanel"
+      style="
+        display:none;
+        margin-top:12px;
+        padding:15px;
+        background:#1a2038;
+        border:1px solid #f5c451;
+        border-radius:12px;
+        color:white;
+      ">
+
+      <h3 style="color:#f5c451;">
+        👑 CHESSKING ADMIN
+      </h3>
+
+      <p>Total Players:
+        <strong id="adminTotalPlayers">-</strong>
+      </p>
+
+      <p>New Players Today:
+        <strong id="adminNewPlayers">-</strong>
+      </p>
+
+      <p>Active Players Today:
+        <strong id="adminActivePlayers">-</strong>
+      </p>
+
+      <button id="adminRefreshBtn" type="button">
+        🔄 Refresh Statistics
+      </button>
+
+      <p id="adminMessage"></p>
+<!-- REWARD REDEMPTION MANAGEMENT -->
+<div style="
+  margin-top:20px;
+  padding:15px;
+  background:#252e4c;
+  border:1px solid #f5c451;
+  border-radius:12px;
+">
+
+  <h3 style="color:#f5c451;margin-bottom:12px;">
+    🎁 REWARD REDEMPTIONS
+  </h3>
+
+  <button
+    id="adminLoadRedemptionsBtn"
+    type="button"
+    style="
+      width:100%;
+      padding:12px;
+      background:#f5c451;
+      color:#101426;
+      border:0;
+      border-radius:8px;
+      font-weight:bold;
+      font-size:15px;
+    "
+  >
+    🔄 LOAD REDEMPTION ORDERS
+  </button>
+
+  <p
+    id="adminRedemptionMessage"
+    style="margin-top:12px;color:#b8c2d8;"
+  >
+    Press the button to load orders.
+  </p>
+
+  <div id="adminRedemptionsList">
+  </div>
+
+</div>
+<!-- END REWARD REDEMPTION MANAGEMENT -->
+    </div>
+  </section>
+<!-- REWARD SHOP -->
+<section id="rewardShop" style="
+  margin:15px 0;
+  padding:15px;
+  background:#1a2038;
+  border:1px solid #f5c451;
+  border-radius:15px;
+">
+
+  <h3 style="color:#f5c451;margin-bottom:12px;">
+    🎁 REWARD SHOP
+  </h3>
+
+  <p style="color:#aab3ca;margin-bottom:12px;">
+    Exchange your Token for real gifts!
+  </p>
+
+  <button
+    id="loadRewardsBtn"
+    type="button"
+    style="
+      width:100%;
+      padding:14px;
+      background:#f5c451;
+      color:#101426;
+      border-radius:10px;
+      font-size:15px;
+    "
+  >
+    🎁 VIEW REWARDS
+  </button>
+
+  <p id="rewardShopMessage"
+     style="margin-top:12px;color:#aab3ca;">
+    Press the button to view rewards.
+  </p>
+
+  <div id="rewardShopList"></div>
+
+</section>
+<!-- END REWARD SHOP -->
+  <!-- END REWARD SHOP -->
+  <!-- BOSS INFO -->
+  <!-- BOSS INFO -->
+  <section class="boss-info">
+    <div class="boss-avatar">👹</div>
+    <div>
+      <h3>CHESS BOSS</h3>
+      <p>Defeat the Boss to earn Token!</p>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="level-section">
+    <h3>🏆 SELECT BOSS LEVEL</h3>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="game-section">
+
+    <div class="game-top">
+      <span id="timerLabel">Lv1 Beginner: 60s / move</span>
+      <span id="timer">60s</span>
+    </div>
+
+    <!-- CHESS BOARD -->
+    <div id="board"
+         class="chess-board"
+         aria-label="Chess board">
+    </div>
+
+    <!-- GAME STATUS -->
+    <div class="game-bottom">
+      <span id="moveStatus">Moves: 0</span>
+      <span id="turn">Press START GAME to play</span>
+    </div>
+
+  </section>
+
+  <!-- PROMOTION -->
+  <div class="promotion-box" id="promotionBox">
+
+    <p>♛ CHOOSE PROMOTION</p>
+
+    <button data-piece="q">♕</button>
+    <button data-piece="r">♖</button>
+    <button data-piece="b">♗</button>
+    <button data-piece="n">♘</button>
+
+  </div>
+
+  <!-- CONTROLS -->
+  <section class="controls">
+
+    <button id="startBtn" class="main-btn">
+      ▶ START GAME
+    </button>
+
+    <div class="control-row">
+
+      <!-- Hidden: retained for game.js compatibility -->
+      <button id="restartBtn"
+              type="button"
+              style="display:none">
+        🔄 Restart
+      </button>
+
+      <button id="soundBtn"
+              type="button"
+              style="grid-column:1 / -1">
+        🔊 Sound: On
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- REWARDS -->
+  <section class="reward-section">
+
+    <h3>🏆 REWARDS</h3>
+
+    <div class="reward-box">
+      <span>Current Level</span>
+      <strong id="currentLevel">LV1</strong>
+    </div>
+
+    <div class="reward-box">
+      <span>Next Reward</span>
+      <strong id="nextReward">+5 Token</strong>
+    </div>
+
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="roadmap-section">
+
+    <button id="roadmapBtn">
+      🗺️ CHESSKING ROADMAP
+    </button>
+
+  </section>
+
+  <!-- ROADMAP MODAL -->
+  <div class="modal hidden" id="roadmapBox">
+
+    <div class="modal-content">
+
+      <button id="closeRoadmapBtn"
+              class="close-btn"
+              type="button">
+        ✕
+      </button>
+
+      <h2>👑 CHESSKING ROADMAP</h2>
+
+      <div class="roadmap-item">
+        <h3>✅ STAGE 1: START</h3>
+        <p>5 Levels · Smart Boss · Full Chess Rules</p>
+        <p>Win games to earn Token.</p>
+      </div>
+
+      <div class="roadmap-item">
+        <h3>🔜 STAGE 2: COMMUNITY</h3>
+        <p>Weekly Tournament · Leaderboard · Invite Friends</p>
+      </div>
+
+      <div class="roadmap-item">
+        <h3>🪙 STAGE 3: KING TOKEN</h3>
+        <p>Future token development and daily quests.</p>
+      </div>
+
+      <div class="roadmap-item">
+        <h3>🚀 STAGE 4: DEX</h3>
+        <p>Future DEX development and rewards.</p>
+      </div>
+
+      <p class="roadmap-note">
+        Token hiện là điểm trong trò chơi.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- FIREWORKS -->
+  <div id="fireworks" class="fireworks"></div>
+
+</div>
+
+<script type="module" src="game.js"></script>
+
+</body>
+</html>
