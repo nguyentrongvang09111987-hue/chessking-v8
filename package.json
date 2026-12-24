@@ -1,0 +1,27 @@
+{
+  "name": "chessking-v9",
+  "version": "3.0.0",
+  "private": true,
+  "description": "ChessKing V9 Mobile Boss AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "mobile:sync": "cap sync",
+    "mobile:android": "cap open android",
+    "mobile:ios": "cap open ios"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
