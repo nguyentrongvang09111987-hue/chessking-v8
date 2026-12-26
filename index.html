@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101426">
+  <title>ChessKing V8 — Phase 1</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css?v=market1">
+</head>
+
+<body>
+  <main class="app" id="top">
+
+    <!-- Account and KING balance -->
+    <header class="header">
+      <div class="logo">♛ CHESSKING</div>
+      <div class="version">V8 · PHASE 1</div>
+    </header>
+
+    <section class="player-info" aria-label="Player account">
+      <div class="player-details">
+        <span class="player-name">♙ PLAYER</span>
+        <span class="player-status" id="playerStatus" role="status">Connecting...</span>
+      </div>
+      <div class="token-box" aria-label="KING Points balance">
+        <span aria-hidden="true">🪙</span>
+        <span id="myToken">0</span>
+        <span class="token-label">KING</span>
+      </div>
+    </section>
+
+    <!-- Mobile section shortcuts -->
+    <nav class="game-nav" aria-label="ChessKing sections">
+      <a href="#play" data-view-link="play" aria-current="page">♟ Play</a>
+      <a href="#playToEarn" data-view-link="playToEarn" class="nav-p2e">Play-to-Earn</a>
+      <a href="#shop" data-view-link="shop">NFT Shop</a>
+      <a href="#assets" data-view-link="assets">My Assets</a>
+    </nav>
+
+    <!-- FREE-TO-PLAY -->
+    <section id="play" data-view="play" class="play-section" aria-label="Free-to-play boss challenge">
+      <div class="boss-info">
+        <div class="boss-avatar" aria-hidden="true">👹</div>
+        <div class="boss-details">
+          <h2>CHESS BOSS</h2>
+          <p>Free-to-Play · 5 difficulty levels</p>
+        </div>
+      </div>
+
+      <section class="level-section" aria-labelledby="levelHeading">
+        <h3 id="levelHeading">SELECT BOSS LEVEL</h3>
+        <div class="levels" id="levels"></div>
+      </section>
+
+      <section class="game-section" aria-label="Chess match">
+        <div class="game-top">
+          <span id="timerLabel">Lv1 Beginner: 60s / move</span>
+          <span id="timer" aria-live="off">60s</span>
+        </div>
+
+        <div id="board" class="chess-board" data-board="classic"
+             role="group" aria-label="Chess board"></div>
+
+        <div class="game-bottom">
+          <span id="moveStatus">Moves: 0</span>
+          <span id="turn" role="status">Connecting to ChessKing Server...</span>
+        </div>
+      </section>
+
+      <!-- Promotion: the player clock keeps running -->
+      <div class="promotion-box" id="promotionBox"
+           role="group" aria-label="Choose a promotion piece" hidden>
+        <p>♛ CHOOSE PROMOTION</p>
+        <button type="button" data-piece="q" aria-label="Promote to Queen">♕</button>
+        <button type="button" data-piece="r" aria-label="Promote to Rook">♖</button>
+        <button type="button" data-piece="b" aria-label="Promote to Bishop">♗</button>
+        <button type="button" data-piece="n" aria-label="Promote to Knight">♘</button>
+      </div>
+
+      <section class="controls" aria-label="Game controls">
+        <button id="startBtn" class="main-btn" type="button" disabled>
+          ⏳ CONNECTING
+        </button>
+        <div class="control-row">
+          <button id="soundBtn" type="button">🔊 Sound: On</button>
+          <button id="claimDrawBtn" type="button" hidden
+                  title="Claim a valid draw or select the intended draw move">
+            CLAIM DRAW
+          </button>
+        </div>
+      </section>
+
+      <section class="reward-section" aria-label="Match reward">
+        <h3>VICTORY REWARD</h3>
+        <div class="reward-box">
+          <span>Current level</span>
+          <strong id="currentLevel">LV1</strong>
+        </div>
+        <div class="reward-box">
+          <span>Win reward</span>
+          <strong id="nextReward">+10,000 KING</strong>
+        </div>
+      </section>
+    </section>
+
+    <!-- Future mode: eligibility is visible; matches and rewards are not launched. -->
+    <section id="playToEarn" data-view="playToEarn" class="feature-section p2e-section" aria-labelledby="p2eHeading">
+      <div class="p2e-hero">
+        <div class="p2e-art" aria-hidden="true"></div>
+        <div class="p2e-hero-copy">
+          <h2 id="p2eHeading">PLAY-TO-EARN</h2>
+          <span class="p2e-status">COMING SOON</span>
+        </div>
+      </div>
+      <p class="p2e-lead">Choose your competitive rank.</p>
+      <p class="feature-description">Reach the KING balance or complete the challenge. No board purchase is required.</p>
+      <div id="arenaList" class="arena-list" aria-live="polite"><p class="section-message">Connecting...</p></div>
+      <p id="p2eMessage" class="section-message">Matches and collectible rewards are not active yet.</p>
+      <a class="secondary-btn p2e-shop-link" href="#shop" data-view-link="shop">Explore NFT Shop</a>
+    </section>
+
+    <!-- Player-to-player NFT-style collectible marketplace, in-game only. -->
+    <section id="shop" data-view="shop" class="feature-section board-shop nft-shop" aria-labelledby="shopHeading">
+      <div class="section-heading">
+        <h2 id="shopHeading">NFT SHOP</h2>
+        <span class="section-balance" id="boardShopBalance">0 KING</span>
+      </div>
+      <p class="feature-description">Buy and sell in-game chess collectibles with other players using KING.</p>
+      <div class="market-toolbar">
+        <label for="marketFilter" class="sr-only">Filter collectibles</label>
+        <select id="marketFilter" aria-label="Filter collectibles">
+          <option value="all">All pieces</option>
+          <option value="p">Pawn</option><option value="n">Knight</option><option value="b">Bishop</option>
+          <option value="r">Rook</option><option value="q">Queen</option><option value="k">King</option>
+        </select>
+        <button id="loadBoardsBtn" class="secondary-btn compact-refresh" type="button" disabled>↻ Refresh</button>
+      </div>
+      <p id="boardShopMessage" class="section-message" role="status">Connecting...</p>
+      <div id="boardShopList" class="nft-grid"></div>
+      <div id="marketPagination" class="market-pagination" hidden>
+        <button id="marketPrevBtn" type="button" class="secondary-btn">Previous</button>
+        <span id="marketPageLabel">1</span>
+        <button id="marketNextBtn" type="button" class="secondary-btn">Next</button>
+      </div>
+      <section class="collection-guide" aria-label="Collectible collection preview">
+        <h3>COLLECTION PREVIEW</h3>
+        <div id="collectionPreview" class="collection-grid">
+          <div class="collection-preview-card"><div class="nft-art" data-piece="p"></div><span>Pawn</span></div>
+          <div class="collection-preview-card"><div class="nft-art" data-piece="n"></div><span>Knight</span></div>
+          <div class="collection-preview-card"><div class="nft-art" data-piece="b"></div><span>Bishop</span></div>
+          <div class="collection-preview-card"><div class="nft-art" data-piece="r"></div><span>Rook</span></div>
+          <div class="collection-preview-card legendary"><div class="nft-art" data-piece="q"></div><span>Queen</span></div>
+          <div class="collection-preview-card legendary"><div class="nft-art" data-piece="k"></div><span>King</span></div>
+        </div>
+        <p class="section-message">Collectibles are planned rewards from Play-to-Earn, not stock for sale by ChessKing.</p>
+      </section>
+    </section>
+
+    <!-- MY ASSETS -->
+    <section id="assets" data-view="assets" class="feature-section assets-section" aria-labelledby="assetsHeading">
+      <div class="section-heading">
+        <h2 id="assetsHeading">MY ASSETS</h2>
+        <span id="assetsBalance" class="section-balance">0 KING</span>
+      </div>
+      <p class="feature-description">Manage your collectibles and list them for other players.</p>
+      <div class="shop-toolbar">
+        <p id="myAssetsMessage" class="section-message" role="status">Connecting...</p>
+        <button id="loadAssetsBtn" class="secondary-btn compact-refresh" type="button" disabled>↻ Refresh</button>
+      </div>
+      <div id="myAssetsList" class="nft-grid"></div>
+      <section id="tradeHistorySection" class="collection-guide" hidden>
+        <h3>TRADE HISTORY</h3>
+        <div id="tradeHistoryList" class="trade-history"></div>
+      </section>
+      <section id="legacyBoardsSection" class="collection-guide" hidden>
+        <h3>PREVIOUS BOARD PURCHASES</h3>
+        <p class="feature-description">Old board records are retained. Their rank eligibility is preserved.</p>
+        <div id="legacyBoardsList" class="trade-history"></div>
+      </section>
+    </section>
+
+    <div id="accountTools" data-view="assets">
+    <!-- Existing orders only: no new physical reward redemption -->
+    <section id="legacyOrdersSection" class="feature-section archive-section" hidden
+             aria-labelledby="legacyHeading">
+      <h2 id="legacyHeading">PREVIOUS ORDERS</h2>
+      <button id="loadMyOrdersBtn" class="secondary-btn" type="button">
+        Refresh previous orders
+      </button>
+      <p id="myOrdersMessage" class="section-message" role="status"></p>
+      <div id="myOrdersList" class="archive-list"></div>
+    </section>
+
+    <!-- Admin-only: server verifies Telegram identity and admin ID -->
+    <section id="adminSection" class="admin-section" hidden aria-label="Administration">
+      <button id="adminDashboardBtn" class="secondary-btn admin-toggle" type="button">
+        👑 ADMIN DASHBOARD
+      </button>
+
+      <div id="adminPanel" class="feature-section admin-panel" hidden>
+        <h2>CHESSKING ADMIN</h2>
+        <div class="admin-stats">
+          <div class="admin-stat"><span>Total players</span><strong id="adminTotalPlayers">–</strong></div>
+          <div class="admin-stat"><span>New today</span><strong id="adminNewPlayers">–</strong></div>
+          <div class="admin-stat"><span>Active today</span><strong id="adminActivePlayers">–</strong></div>
+        </div>
+        <button id="adminRefreshBtn" class="secondary-btn" type="button">Refresh statistics</button>
+        <p id="adminMessage" class="section-message" role="status"></p>
+
+        <div class="admin-block">
+          <h3>PLAYER LIST</h3>
+          <button id="adminLoadPlayersBtn" class="secondary-btn" type="button">Load players</button>
+          <p id="adminPlayersMessage" class="section-message" role="status"></p>
+          <div id="adminPlayersList" class="archive-list"></div>
+        </div>
+
+        <div class="admin-block">
+          <h3>PREVIOUS ORDERS</h3>
+          <p class="feature-description">Manage existing orders only. New redemptions are closed.</p>
+          <button id="adminLoadRedemptionsBtn" class="secondary-btn" type="button">Load previous orders</button>
+          <p id="adminRedemptionMessage" class="section-message" role="status"></p>
+          <div id="adminRedemptionsList" class="archive-list"></div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- Updated roadmap -->
+    <section class="roadmap-section">
+      <button id="roadmapBtn" class="secondary-btn" type="button">🗺️ CHESSKING ROADMAP</button>
+    </section>
+
+    <footer class="game-footer">
+      KING and collectibles are internal game items only. No blockchain, cash value or withdrawals.
+    </footer>
+
+    <div class="modal hidden" id="roadmapBox" role="dialog" aria-modal="true"
+         aria-labelledby="roadmapHeading" hidden>
+      <div class="modal-content">
+        <button id="closeRoadmapBtn" class="close-btn" type="button"
+                aria-label="Close roadmap">✕</button>
+        <h2 id="roadmapHeading">♛ CHESSKING ROADMAP</h2>
+        <div class="roadmap-item">
+          <h3>PHASE 1 · FREE-TO-PLAY</h3>
+          <p>5 Boss levels, KING Points, NFT Shop and My Assets.</p>
+        </div>
+        <div class="roadmap-item">
+          <h3>PHASE 2 · SPECIAL CHALLENGES</h3>
+          <p>Planned Play-to-Earn ranks: Bronze, Silver and Gold. Qualification through KING or achievements.</p>
+        </div>
+        <div class="roadmap-item">
+          <h3>PHASE 3 · NFT RESEARCH</h3>
+          <p>Explore collectible chess pieces and TON testnet, subject to legal and security review.</p>
+        </div>
+        <p class="roadmap-note">Play-to-Earn rewards are not live. NFT Shop uses internal collectibles, not blockchain NFTs.</p>
+      </div>
+    </div>
+
+    <div id="marketDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="marketDialogHeading" hidden>
+      <div class="modal-content">
+        <button id="marketDialogClose" class="close-btn" type="button" aria-label="Close">✕</button>
+        <h2 id="marketDialogHeading">LIST COLLECTIBLE</h2>
+        <p id="marketDialogItem"></p>
+        <form id="marketSaleForm" class="market-form">
+          <label for="marketPrice">Price in KING</label>
+          <input id="marketPrice" type="text" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="100000" required>
+          <p class="section-message">The buyer pays you exactly this amount. No fee during this test phase.</p>
+          <p id="marketDialogError" class="section-message market-error" role="status"></p>
+          <button id="marketSaleSubmit" class="main-btn" type="submit">LIST FOR SALE</button>
+        </form>
+      </div>
+    </div>
+    <div id="fireworks" class="fireworks" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    // Presentation-only navigation. All game and purchase logic remains in game.js.
+    // Do not modify location.hash: Telegram can use it for its launch data.
+    (() => {
+      const views = new Set(['play', 'shop', 'assets', 'playToEarn']);
+      const panels = [...document.querySelectorAll('[data-view]')];
+      const nav = [...document.querySelectorAll('.game-nav [data-view-link]')];
+
+      function selectView(view, scroll = true) {
+        if (!views.has(view)) return;
+        for (const panel of panels) panel.hidden = panel.dataset.view !== view;
+        for (const link of nav) {
+          if (link.dataset.viewLink === view) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        if (scroll) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          document.dispatchEvent(new CustomEvent('chessking:view', { detail: view }));
+        }
+      }
+
+      document.addEventListener('click', event => {
+        const link = event.target.closest('[data-view-link]');
+        if (!link || !views.has(link.dataset.viewLink)) return;
+        event.preventDefault();
+        selectView(link.dataset.viewLink);
+      });
+      selectView('play', false);
+    })();
+  </script>
+  <script type="module" src="game.js?v=market1"></script>
+</body>
+</html>
